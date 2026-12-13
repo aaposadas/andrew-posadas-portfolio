@@ -1,6 +1,7 @@
-import Link from "next/link";
-import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
+import type { Metadata } from "next";
+import PrintLink from "@/components/PrintLink";
+
+export const metadata: Metadata = { title: "Experience | Andrew Posadas" };
 
 const certifications = [
   {
@@ -16,6 +17,8 @@ const certifications = [
 
 const roles = [
   {
+    year: "2026",
+    marker: "left-[82%] top-[17%]",
     dates: "Jan 2026 - Present",
     location: "Kansas City, MO · Remote",
     company: "Valorem Reply",
@@ -27,6 +30,8 @@ const roles = [
     ],
   },
   {
+    year: "2022",
+    marker: "left-[49%] top-[47%]",
     dates: "Apr 2022 - Jan 2026",
     location: "Kansas City, MO · Remote",
     company: "Valorem Reply",
@@ -38,6 +43,8 @@ const roles = [
     ],
   },
   {
+    year: "2016",
+    marker: "left-[16%] top-[72%]",
     dates: "May 2016 - Apr 2022",
     location: "San Antonio, TX",
     company: "Christ Mission College",
@@ -50,198 +57,116 @@ const roles = [
   },
 ];
 
-const sectionClassName = "mx-auto max-w-6xl pt-16 sm:pt-24";
-
 export default function Experience() {
   return (
-    <main className="bg-zinc-950 px-4 pb-16 sm:px-6 sm:pb-24">
-      <section className="mx-auto max-w-6xl pt-4 sm:pt-6">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-linear-to-br from-zinc-900 to-zinc-950 p-7 sm:p-10 lg:p-12">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_18%,rgb(134_239_172_/_0.16),transparent_20rem)]" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-3 -bottom-16 hidden font-[family-name:var(--font-montserrat)] text-[13rem] font-bold leading-none tracking-[-0.1em] text-green-200/[0.07] sm:block lg:text-[16rem]"
-          >
-            10+
-          </div>
-          <div className="relative z-10">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-              Professional experience
-            </p>
-            <h1 className="mt-6 max-w-4xl text-5xl tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl">
-              Experience built around people and technology.
-            </h1>
-            <p className="mt-6 max-w-3xl text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
-              Over ten years in technology have taken me from IT leadership to
-              enterprise support, full-stack troubleshooting, cloud systems,
-              and practical AI automation.
-            </p>
-            <p className="mt-8 border-t border-zinc-800 pt-6 text-sm text-zinc-400 sm:mt-12">
-              Currently: Technical Analyst III at Valorem Reply
-            </p>
-          </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto grid max-w-6xl gap-10 border-b border-zinc-800 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-            Professional snapshot
+    <main className="print-frame">
+      <header className="print-shell grid items-center gap-[30px] pt-[34px] pb-[50px] md:grid-cols-[46%_54%] md:gap-0 md:pt-14 md:pb-[70px]">
+        <div>
+          <p className="print-label print-label--wide">Professional experience</p>
+          <h1 className="print-title text-balance">Experience built around people and technology.</h1>
+          <p className="max-w-[52ch] text-pretty">Over ten years in technology have taken me from IT leadership to enterprise support, full-stack troubleshooting, cloud systems, and practical AI automation.</p>
+          <p className="mt-5 text-sm font-semibold">
+            Currently: {roles[0].title} at {roles[0].company}
           </p>
-          <h2 className="mt-3 text-3xl tracking-[-0.04em] text-white sm:text-4xl">
-            Bridging support, engineering, and AI.
-          </h2>
-        </Reveal>
-        <Reveal className="space-y-6 text-base leading-8 text-zinc-300 lg:col-span-6 lg:col-start-7 lg:text-lg">
-          <p>
-            My work sits at the point where people&apos;s needs meet the systems
-            behind them. I translate complex issues into clear next steps,
-            partner with engineering on long-term fixes, and keep the end-user
-            perspective present in technical decisions.
-          </p>
-          <p>
-            Today, that includes investigating issues across Angular and ASP.NET
-            applications, building support-driven fixes, and applying AI agents
-            and MCP integrations to make support work more effective. Earlier
-            IT leadership experience gave me a durable foundation in
-            infrastructure, Microsoft 365, security, and the day-to-day
-            technology an organization depends on.
-          </p>
-        </Reveal>
-      </section>
-
-      <section className={sectionClassName}>
-        <SectionHeading
-          eyebrow="Career timeline"
-          title="A path built through real responsibility."
-          description="From leading day-to-day IT operations to resolving complex product issues and building better support systems."
-          variant="split"
-        />
-
-        <RevealGroup as="ol" className="divide-y divide-zinc-800">
-          {roles.map((role) => (
-            <RevealItem as="li" key={`${role.company}-${role.title}`} className="grid gap-6 py-8 sm:py-12 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-3">
-                <p className="text-sm text-green-200">{role.dates}</p>
-                <p className="mt-1 text-sm text-zinc-500">{role.location}</p>
-              </div>
-              <div className="lg:col-span-9">
-                <p className="text-sm text-zinc-400">{role.company}</p>
-                <h3 className="mt-2 text-2xl tracking-[-0.035em] text-white">
-                  {role.title}
-                </h3>
-                <ul className="mt-6 grid gap-3 text-base leading-7 text-zinc-300 sm:text-lg">
-                  {role.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </div>
-            </RevealItem>
+        </div>
+        <nav aria-label="Jump to a role by start year" className="relative isolate mt-5 aspect-[720/510] md:mt-0">
+          <div aria-hidden="true" className="absolute -inset-x-[1%] -top-[7%] -bottom-[10%] -z-20 bg-(--print-paper) bg-[url('/portfolio/trail-no-sun.webp')] bg-size-[100%_100%] bg-blend-multiply" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[url('/portfolio/career-trail.svg')] bg-contain bg-no-repeat" />
+          {roles.toReversed().map((role) => (
+            <a
+              key={role.year}
+              href={`#role-${role.year}`}
+              aria-label={`${role.year}: ${role.title} at ${role.company}`}
+              className={`group absolute grid size-11 -translate-1/2 place-items-center ${role.marker}`}
+            >
+              <span className="size-4 rotate-3 bg-(--print-red) ring-4 ring-(--print-paper) group-hover:bg-(--print-ink)" />
+              <span className="absolute top-[80%] left-1/2 -translate-x-1/2 whitespace-nowrap bg-(--print-paper) px-1 font-(family-name:--print-display) text-[clamp(1.25rem,2.7vw,2.6rem)] leading-none group-hover:underline">{role.year}</span>
+            </a>
           ))}
-        </RevealGroup>
-      </section>
+        </nav>
+      </header>
 
-      <section className={sectionClassName}>
-        <SectionHeading
-          eyebrow="Credentials & education"
-          title="A foundation that keeps growing."
-          description="Certifications in cloud, Microsoft platforms, networking, and IT support complement hands-on experience."
-          variant="split"
-        />
-
-        <div className="mt-8 grid gap-5 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-              Certifications
+      <section className="bg-(--print-sand) py-10">
+        <div className="print-shell">
+          <p className="print-label text-(--print-red)">Professional snapshot</p>
+          <h2 className="print-heading mt-3 text-balance">Bridging support, engineering, and AI.</h2>
+          <div className="mt-6 grid gap-5 text-pretty md:grid-cols-2 md:gap-12">
+            <p>
+              My work sits at the point where people&apos;s needs meet the systems
+              behind them. I translate complex issues into clear next steps,
+              partner with engineering on long-term fixes, and keep the end-user
+              perspective present in technical decisions.
             </p>
-            <RevealGroup as="ul" className="mt-6 grid gap-4 sm:grid-cols-2">
-              {certifications.map((certification) => (
-                <RevealItem
-                  as="li"
-                  key={certification.name}
-                  className={`group relative isolate overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 transition hover:-translate-y-1 hover:border-green-200/40 hover:bg-zinc-900 sm:p-7 ${
-                    certification.featured ? "sm:col-span-2" : ""
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-4 -bottom-3 font-[family-name:var(--font-montserrat)] text-5xl font-bold tracking-[-0.08em] text-zinc-100/[0.05] transition group-hover:text-green-200/[0.12] sm:text-6xl"
-                  >
-                    {certification.provider}
-                  </span>
-                  <div className="relative z-10 flex h-full flex-col justify-between">
-                    <p className="max-w-xs text-lg font-medium text-white">
-                      {certification.name}
-                    </p>
-                    <p className="mt-6 text-sm text-zinc-400">
-                      {certification.provider}
-                    </p>
-                  </div>
-                </RevealItem>
-              ))}
-            </RevealGroup>
+            <p>
+              Today, that includes investigating issues across Angular and ASP.NET
+              applications, building support-driven fixes, and applying AI agents
+              and MCP integrations to make support work more effective. Earlier
+              IT leadership experience gave me a durable foundation in
+              infrastructure, Microsoft 365, security, and the day-to-day
+              technology an organization depends on.
+            </p>
           </div>
-
-          <Reveal className="lg:col-span-4">
-            <div className="h-full rounded-2xl border border-zinc-800 bg-zinc-900/60 p-7 sm:p-8">
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-                Education
-              </p>
-              <h3 className="mt-5 text-2xl tracking-[-0.035em] text-white">
-                Bachelor in Church Ministries
-              </h3>
-              <p className="mt-3 text-base text-zinc-300">Christ Mission College</p>
-              <p className="mt-1 text-sm text-zinc-400">San Antonio, TX · May 2017</p>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      <section className={sectionClassName}>
-        <Reveal>
-          <div className="relative isolate overflow-hidden rounded-2xl border border-zinc-800 bg-linear-to-br from-zinc-900 via-zinc-900 to-green-950/35 p-7 sm:p-10 lg:p-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-28 size-96 rounded-full border border-green-200/20"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-4 -top-12 size-64 rounded-full border border-green-200/15"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-24 top-20 size-28 rounded-full border border-green-200/10"
-          />
-          <div className="relative z-10">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-              Next step
-            </p>
-            <h2 className="mt-3 max-w-2xl text-3xl tracking-[-0.04em] text-white sm:text-4xl">
-              Let&apos;s keep the conversation going.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-300">
-              Explore the work I&apos;ve built, or get in touch if you think my
-              background could be a fit for your team.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/projects"
-                className="rounded-full bg-green-200 px-5 py-3 text-sm font-medium text-zinc-950 transition hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-200"
-              >
-                View selected work
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-full border border-zinc-700 px-5 py-3 text-sm font-medium text-zinc-100 transition hover:border-green-200/70 hover:text-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-200"
-              >
-                Get in touch
-              </Link>
-            </div>
+      <section className="print-shell py-12">
+        <p className="print-label print-section-label">Career timeline</p>
+        <h2 className="print-heading mt-6 text-balance">A path built through real responsibility.</h2>
+        <p className="max-w-[65ch] text-pretty">From leading day-to-day IT operations to resolving complex product issues and building better support systems.</p>
+        <ol className="mt-10 space-y-10">
+          {roles.map((role) => (
+            <li id={`role-${role.year}`} key={role.year} className="grid scroll-mt-8 gap-4 md:grid-cols-[1fr_2fr_3fr] md:gap-6">
+              <span aria-hidden="true" className="hidden font-(family-name:--print-display) text-[clamp(2rem,5vw,5rem)] leading-none text-(--print-red) md:block">{role.year}</span>
+              <div>
+                <p className="print-label">{role.dates}</p>
+                <h3 className="mt-2 text-balance">{role.title}</h3>
+                <p className="mt-3 font-semibold">{role.company}</p>
+                <p className="text-sm">{role.location}</p>
+              </div>
+              <ul className="max-w-[66ch] list-disc space-y-3 pl-5 text-pretty marker:text-(--print-red)">
+                {role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div className="print-edge--ridge" aria-hidden="true" />
+      <section className="print-band print-edge--brush">
+        <div className="print-shell grid gap-8 py-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
+          <div>
+            <p className="print-label">Credentials &amp; education</p>
+            <h2 className="print-heading print-stroke mt-4 text-balance">A foundation that keeps growing.</h2>
+            <p className="max-w-[51ch] text-pretty">Certifications in cloud, Microsoft platforms, networking, and IT support complement hands-on experience.</p>
           </div>
+          <div>
+            <h3 className="print-label print-section-label">Certifications</h3>
+            <ul className="mt-4 space-y-3">
+              {certifications.map(({ name, provider, featured }) => (
+                <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span className={featured ? "font-bold" : undefined}>{name}</span>
+                  <span className="text-sm italic">{provider}</span>
+                </li>
+              ))}
+            </ul>
+            <h3 className="print-label print-section-label mt-8">Education</h3>
+            <p className="mt-4 font-semibold">Bachelor in Church Ministries</p>
+            <p>Christ Mission College</p>
+            <p className="text-sm">San Antonio, TX · May 2017</p>
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      <section>
+        <div className="print-shell pt-8 pb-16">
+          <p className="print-label print-section-label">Next step</p>
+          <h2 className="print-heading text-balance">Let’s keep the conversation going.</h2>
+          <p className="text-pretty">Explore the work I’ve built, or get in touch if you think my background could be a fit for your team.</p>
+          <div className="print-actions">
+            <PrintLink href="/projects" variant="rule">View selected work</PrintLink>
+            <PrintLink href="/contact">Get in touch</PrintLink>
+          </div>
+        </div>
       </section>
     </main>
   );

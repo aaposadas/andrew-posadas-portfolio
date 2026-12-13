@@ -2,7 +2,8 @@
 
 import type { FormEvent, MutableRefObject } from "react";
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw, SendHorizontal } from "lucide-react";
+import PrintLink from "@/components/PrintLink";
+import { RotateCcw } from "lucide-react";
 import SpriteAvatar, { type SpriteState } from "@/components/SpriteAvatar";
 import {
   createChatMessage,
@@ -30,12 +31,13 @@ export default function HeroChat() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [chatStatus, setChatStatus] = useState<"checking" | "ready" | "offline">("checking");
   const speakingTimer = useRef<number | null>(null);
   const chatRequest = useRef<AbortController | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const conversationRef = useRef<HTMLDivElement | null>(null);
 
   const canShowIdleVariant =
-    !hasError && !input.trim() && !isSpeaking && !isThinking;
+    chatStatus === "ready" && !hasError && !input.trim() && !isSpeaking && !isThinking;
   const idleVariant = useIdleSpriteVariant(canShowIdleVariant);
 
   useEffect(() => {
@@ -48,14 +50,17 @@ export default function HeroChat() {
   useEffect(() => {
     let isActive = true;
 
-    fetch("/api/chat")
-      .then((response) => response.json())
-      .then((result: { remaining?: number }) => {
-        if (isActive && typeof result.remaining === "number") {
-          setRemaining(result.remaining);
-        }
+    fetch("/api/chat", { signal: AbortSignal.timeout(8000) })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Chat unavailable");
+        const result = await response.json();
+        if (!isActive) return;
+        if (typeof result.remaining === "number") setRemaining(result.remaining);
+        setChatStatus("ready");
       })
-      .catch(() => {});
+      .catch(() => {
+        if (isActive) setChatStatus("offline");
+      });
 
     return () => {
       isActive = false;
@@ -63,10 +68,8 @@ export default function HeroChat() {
   }, []);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "end",
-    });
+    const conversation = conversationRef.current;
+    if (conversation) conversation.scrollTop = conversation.scrollHeight;
   }, [messages, isThinking]);
 
   let spriteState: SpriteState = "idle";
@@ -113,6 +116,11 @@ export default function HeroChat() {
         body: JSON.stringify({ prompt: trimmedPrompt }),
         signal: controller.signal,
       });
+      if (response.status === 503) {
+        setIsThinking(false);
+        setChatStatus("offline");
+        return;
+      }
       const result = (await response.json()) as {
         content?: string;
         error?: string;
@@ -184,30 +192,47 @@ export default function HeroChat() {
     submitPrompt(input);
   };
 
+  if (chatStatus !== "ready") {
+    return (
+      <div className="ask-andrew-card" role="status">
+        {chatStatus === "checking" ? (
+          <p>Checking chat availability…</p>
+        ) : (
+          <>
+            <p>Chat is unavailable right now. You can still see my work or ask me directly.</p>
+            <div className="print-actions">
+              <PrintLink href="/projects" variant="rule">View projects</PrintLink>
+              <PrintLink href="/contact" variant="rule">Get in touch</PrintLink>
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <section className="ask-andrew-card">
+    <div className="ask-andrew-card">
       <div className="ask-andrew-avatar">
         <div className="flex items-center gap-4">
           <SpriteAvatar state={spriteState} />
           <div>
-            <span className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200">
+            <span className="print-label">
               Portfolio assistant
             </span>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm">
               Ask about my work, stack, or approach.
             </p>
           </div>
         </div>
         <div className="ask-andrew-session-actions">
-          <span className="rounded-full border border-zinc-700 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+          <span className="print-label">
             OpenAI API
           </span>
-          <span
-            aria-label={`${remaining ?? CHAT_VISIT_QUOTA} of ${CHAT_VISIT_QUOTA} questions remaining this visit`}
-            className="text-[0.68rem] font-medium text-zinc-500"
-          >
-            {remaining ?? "..."} / {CHAT_VISIT_QUOTA} left
-          </span>
+          {remaining !== null && (
+            <span aria-label={`${remaining} of ${CHAT_VISIT_QUOTA} questions remaining this visit`}>
+              {remaining} / {CHAT_VISIT_QUOTA} left
+            </span>
+          )}
           {messages.length > 1 && (
             <button
               aria-label="Reset chat"
@@ -222,29 +247,28 @@ export default function HeroChat() {
       </div>
 
       <div className="ask-andrew-chat">
-        <div className="ask-andrew-conversation">
-          <div
-            aria-busy={isThinking}
-            aria-label="Ask Andrew conversation"
-            aria-live="polite"
-            className="ask-andrew-messages"
-          >
-            {messages.map((message) => (
-              <div
-                className={`ask-andrew-message ask-andrew-message--${message.role}`}
-                key={message.id}
-              >
-                {message.content}
-              </div>
-            ))}
+        <div
+          ref={conversationRef}
+          role="log"
+          aria-busy={isThinking}
+          aria-label="Ask Andrew conversation"
+          aria-live="polite"
+          className="ask-andrew-messages"
+        >
+          {messages.map((message) => (
+            <div
+              className={`ask-andrew-message ask-andrew-message--${message.role}`}
+              key={message.id}
+            >
+              {message.content}
+            </div>
+          ))}
 
-            {isThinking && (
-              <div className="ask-andrew-message ask-andrew-message--andrew">
-                Thinking through that...
-              </div>
-            )}
-            <div ref={messagesEndRef} />
-          </div>
+          {isThinking && (
+            <div className="ask-andrew-message ask-andrew-message--andrew">
+              Thinking through that...
+            </div>
+          )}
         </div>
 
         <div className="ask-andrew-prompts" aria-label="Suggested prompts">
@@ -271,11 +295,10 @@ export default function HeroChat() {
             value={input}
           />
           <button disabled={isThinking || !input.trim()} type="submit">
-            <SendHorizontal size={18} />
-            <span className="sr-only">Send question</span>
+            Send question
           </button>
         </form>
       </div>
-    </section>
+    </div>
   );
 }
