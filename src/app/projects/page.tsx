@@ -1,137 +1,173 @@
-import Link from "next/link";
-import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import PrintLink from "@/components/PrintLink";
+
+export const metadata: Metadata = { title: "Projects | Andrew Posadas" };
 
 type Project = {
   title: string;
-  eyebrow: string;
   description: string;
   href: string;
-  image: string;
-  imagePosition?: string;
   tags: string[];
-  featured?: boolean;
 };
 
-const projects: Project[] = [
+type Website = Project & { image: string; layout: "left" | "center" };
+
+const websites: Website[] = [
   {
     title: "Templo Siloé",
-    eyebrow: "Live production site · Ozona, Texas",
     description:
       "A welcoming bilingual church presence that makes worship, prayer, family ministry, giving, and planning a visit easy to discover.",
     href: "https://templosiloe.org",
-    image: "/templosiloe.png",
+    image: "/portfolio/templosiloe-home.webp",
     tags: ["Bilingual", "Community", "Giving", "Responsive"],
-    featured: true,
+    layout: "left",
   },
   {
     title: "Brandon to Japan",
-    eyebrow: "Live production site · Missionary support",
     description:
       "A warm, editorial home for Brandon Carrasco’s journey to Japan—bringing updates, prayer needs, and partnership opportunities into one clear experience.",
     href: "https://brandontojapan.org",
-    image: "/brandontojapan.jpg",
-    imagePosition: "center 28%",
+    image: "/portfolio/brandontojapan-home.webp",
     tags: ["Storytelling", "Newsletter", "Support", "Mobile-first"],
-    featured: true,
+    layout: "center",
   },
+];
+
+const applications: Project[] = [
   {
     title: "Catfe",
-    eyebrow: "Full-stack commerce",
     description:
       "An e-commerce experience with payment processing, authentication, and a polished product-first interface.",
     href: "https://github.com/aaposadas/stripe-estore-app",
-    image: "/catfe.png",
     tags: ["Svelte 5", "PostgreSQL", "Stripe API", "Auth"],
   },
   {
     title: "BookInventory",
-    eyebrow: "Inventory management",
     description:
       "A full-stack catalog and inventory system with Google Books discovery and user authentication.",
     href: "https://github.com/aaposadas/book-inventory-app",
-    image: "/book-inv.png",
     tags: ["Angular 19", "ASP.NET Core", "MongoDB", "Google Books"],
   },
   {
     title: "Andrew Was Here",
-    eyebrow: "Content platform",
     description:
       "A modern CMS-powered blog that pairs expressive motion with a flexible editorial workflow.",
     href: "https://github.com/aaposadas/andrew-was-here-blog",
-    image: "/blogsite.png",
     tags: ["Next.js", "Tailwind CSS", "Contentful", "Lottie"],
   },
 ];
 
-function ProjectCard({ project }: { project: Project }) {
+function SiteCaption({ title, description, tags, href, inset = false }: Project & { inset?: boolean }) {
   return (
-    <Link
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`project-card group ${project.featured ? "project-card--featured" : ""}`}
-    >
-      <div
-        className="project-card__image"
-        style={{
-          backgroundImage: `url(${project.image})`,
-          backgroundPosition: project.imagePosition ?? "center",
-        }}
-      />
-      <div className="project-card__wash" />
-      <div className="project-card__content">
-        <p className="project-card__eyebrow">{project.eyebrow}</p>
-        <div className="mt-auto">
-          <h2>{project.title}</h2>
-          <p className="project-card__description">{project.description}</p>
-          <ul className="project-card__tags" aria-label={`${project.title} capabilities`}>
-            {project.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-        </div>
+    <div className={`mt-5 flex flex-col gap-3 px-(--print-gutter) md:mt-7 md:flex-row md:items-start md:justify-between md:gap-10 ${inset ? "md:pl-[15%]" : ""}`}>
+      <div>
+        <p className="max-w-[56ch] text-pretty">
+          {description}
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm italic text-(--print-red)" aria-label={`${title} project tags`}>
+          {tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
       </div>
-    </Link>
+      <a href={href} target="_blank" rel="noopener noreferrer"
+        aria-label={`Visit site: ${title} (opens in a new tab)`}
+        className="print-link print-link--rule shrink-0 self-end md:self-start">
+        Visit site <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    </div>
   );
 }
 
-export default function Works() {
-  const featured = projects.filter((project) => project.featured);
-  const archive = projects.filter((project) => !project.featured);
-
+export default function Projects() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
-      <section aria-labelledby="production-heading">
-        <Reveal className="projects-section-heading">
-          <div>
-            <p className="projects-kicker">On the web</p>
-            <h2 id="production-heading">Featured production work</h2>
+    <main className="print-frame">
+      <h1 className="sr-only">Selected projects</h1>
+      <a href="#applications" className="sr-only focus:not-sr-only">Skip to applications</a>
+      <div className="mx-auto max-w-[1600px] pb-12">
+        <article className="pt-10 pb-8 md:pt-16" aria-labelledby="college-title">
+          <h2 id="college-title" className="print-title relative z-10 ml-[5.5%] mb-[-.32em]! text-[min(9vw,7.3rem)]!">
+            Christ Mission College
+          </h2>
+          <div className="flex justify-end">
+            <div className="aspect-[2.1] w-[85%] overflow-hidden bg-[#e8e4dd]">
+              <Image
+                src="/portfolio/cmctx-home.webp"
+                alt="Christ Mission College homepage"
+                width={1440}
+                height={804}
+                sizes="(min-width: 1600px) 1360px, 85vw"
+                preload
+                className="-mt-[8.2%] w-full mix-blend-multiply grayscale"
+              />
+            </div>
           </div>
-          <p>Live, public-facing experiences built to be useful every day.</p>
-        </Reveal>
-        <RevealGroup className="mt-6 grid gap-5 lg:grid-cols-2">
-          {featured.map((project) => (
-            <RevealItem key={project.title}>
-              <ProjectCard project={project} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+          <SiteCaption
+            inset
+            title="Christ Mission College"
+            description="Prospective students can explore degree programs, check admission requirements, and find out how to apply."
+            tags={["Higher education", "Next.js", "Tailwind CSS"]}
+            href="https://cmctx.edu"
+          />
+        </article>
+        {websites.map((project) => {
+          const centered = project.layout === "center";
+          return (
+            <article key={project.href} className="py-10 md:py-16">
+              <h2 className={`print-title relative z-10 mb-[-.29em]! text-[min(10vw,7.3rem)]! ${centered ? "text-center" : "pr-(--print-gutter) text-right"}`}>
+                {project.title}
+              </h2>
+              <div className={`relative aspect-[2.1] overflow-hidden bg-[#e8e4dd] ${centered ? "mx-auto w-[89%]" : "w-[85%]"}`}>
+                <Image
+                  src={project.image}
+                  alt={`${project.title} homepage`}
+                  width={1344}
+                  height={790}
+                  sizes={centered ? "(min-width: 1600px) 1520px, 95vw" : "(min-width: 1600px) 1360px, 85vw"}
+                  className={`max-w-none mix-blend-multiply grayscale ${centered ? "-mt-[11%] -ml-[3.2%] w-[106.4%]" : "-mt-[7.8%] w-full"}`}
+                />
+              </div>
+              <SiteCaption {...project} />
+            </article>
+          );
+        })}
+      </div>
+      <section id="applications" className="print-band print-edge--brush">
+        <div className="print-shell pt-12 pb-6 md:pt-16">
+          <h2 className="print-heading print-stroke">Applications</h2>
+          <div className="mt-3 divide-y divide-(--print-line-inverse)/40">
+            {applications.map(({ title, description, tags, href }) => (
+              <article key={href} className="grid gap-x-10 gap-y-3 py-8 md:grid-cols-[1fr_auto] md:py-10">
+                <div>
+                  <h3 className="print-heading text-[clamp(1.85rem,3vw,2.75rem)]! leading-tight!">{title}</h3>
+                  <p className="mt-2 max-w-[60ch] text-pretty">{description}</p>
+                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm italic text-(--print-sand)" aria-label={`${title} technologies`}>
+                    {tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                </div>
+                <a href={href} target="_blank" rel="noopener noreferrer"
+                  className="print-link print-link--rule self-start justify-self-end"
+                  aria-label={`View on GitHub: ${title} (opens in a new tab)`}>
+                  View on GitHub <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
-
-      <section className="mt-16 sm:mt-24" aria-labelledby="archive-heading">
-        <Reveal className="projects-section-heading projects-section-heading--archive">
-          <div>
-            <p className="projects-kicker">More work</p>
-            <h2 id="archive-heading">Product experiments &amp; applications</h2>
-          </div>
-        </Reveal>
-        <RevealGroup className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {archive.map((project) => (
-            <RevealItem key={project.title}>
-              <ProjectCard project={project} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+      <section className="mx-auto max-w-[1600px] min-[721px]:grid min-[721px]:grid-cols-[44%_50%] min-[721px]:items-center">
+        <div className="px-[6%] pt-9 min-[721px]:py-8 min-[721px]:pr-0 min-[721px]:pl-[18%]">
+          <h2 className="print-heading mb-5 max-w-[10ch] text-[min(13vw,5.125rem)]! text-balance min-[721px]:mb-7 min-[721px]:text-[min(5.7vw,5.125rem)]!">Have a project in mind?</h2>
+          <PrintLink href="/contact">Get in touch</PrintLink>
+        </div>
+        <Image
+          src="/portfolio/pear-cut.webp"
+          alt=""
+          width={1440}
+          height={1024}
+          sizes="(max-width: 720px) 100vw, (min-width: 1600px) 800px, 50vw"
+          className="h-auto w-full self-end mix-blend-multiply"
+        />
       </section>
     </main>
   );

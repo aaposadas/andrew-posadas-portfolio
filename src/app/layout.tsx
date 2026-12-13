@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Montserrat, Roboto } from "next/font/google";
+import { Libre_Caslon_Display, Manrope, Montserrat, Roboto } from "next/font/google";
 import "./globals.css";
+import "./print.css";
 import Navbar from "../components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
@@ -19,10 +20,23 @@ const roboto = Roboto({
   display: "swap",
 });
 
+const caslon = Libre_Caslon_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-caslon",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Andrew Posadas | Technical Pro & Web Dev",
+  title: "Andrew Posadas | IT Consultant & Software Developer",
   description:
-    "Portfolio of Andrew Posadas - Technical Professional and Web Developer specializing in cloud solutions and modern web applications.",
+    "I’m Andrew Posadas, an IT consultant and software developer who enjoys helping people make better use of technology.",
 };
 
 export default function RootLayout({
@@ -33,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${montserrat.variable} ${roboto.variable} antialiased `}
+        className={`${montserrat.variable} ${roboto.variable} ${caslon.variable} ${manrope.variable} antialiased`}
       >
         <Navbar />
         {children}

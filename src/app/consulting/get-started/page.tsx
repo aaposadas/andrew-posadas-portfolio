@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/Reveal";
+import PrintLink from "@/components/PrintLink";
 import IntakeForm from "@/components/consulting/IntakeForm";
 import { getConsultingPlan } from "@/lib/consulting";
 
-export const metadata: Metadata = { title: "Andrew Posadas | Technical Pro & Web Dev", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Project Request | Andrew Posadas", robots: { index: false, follow: false } };
 
 export default async function GetStartedPage({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
   const { plan } = await searchParams;
   const selectedPlan = getConsultingPlan(plan);
-  return <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:py-20"><Reveal><p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-green-200/80">Andrew Posadas Technology Consulting</p><h1 className="mt-4 text-4xl tracking-[-0.05em] text-white sm:text-5xl">Tell me about your project.</h1><p className="mt-5 text-base leading-7 text-zinc-300">I’ll review your request, confirm availability, and make sure the selected package fits before anything is billed.</p></Reveal><Reveal className="mt-8"><IntakeForm selectedPlan={selectedPlan?.slug} /></Reveal></main>;
+  return (
+    <main className="print-frame">
+      <div className="print-shell grid items-start gap-10 pt-9 pb-16 lg:grid-cols-[36%_1fr] lg:gap-[8%] lg:py-16">
+        <header className="lg:sticky lg:top-10">
+          <p className="print-label print-label--wide">Andrew Posadas Technology Consulting</p>
+          <h1 className="print-title print-stroke print-stroke--short text-[clamp(3rem,5vw,5rem)]! text-balance">
+            Tell me about your project.
+          </h1>
+          <p className="mb-4 max-w-[50ch] text-pretty leading-relaxed">
+            I’ll review your request, confirm availability, and make sure the selected package fits before anything is billed.
+          </p>
+          <PrintLink href="/consulting" variant="rule">View Services</PrintLink>
+        </header>
+        <IntakeForm selectedPlan={selectedPlan?.slug} />
+      </div>
+    </main>
+  );
 }

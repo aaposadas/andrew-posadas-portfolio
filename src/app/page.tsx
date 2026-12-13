@@ -1,51 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeroChat from "@/components/home/HeroChat";
+import PrintLink from "@/components/PrintLink";
 import HomeScrollReset from "@/components/home/HomeScrollReset";
-import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
-import type { IconType } from "react-icons";
-import { DiMsqlServer } from "react-icons/di";
-import { FaMicrosoft } from "react-icons/fa6";
-import {
-  SiAngular,
-  SiAnthropic,
-  SiContentful,
-  SiDotnet,
-  SiMongodb,
-  SiNextdotjs,
-  SiPostgresql,
-  SiReact,
-  SiStripe,
-  SiSvelte,
-  SiSupabase,
-  SiTailwindcss,
-  SiVercel,
-  SiZendesk,
-} from "react-icons/si";
-import { RiOpenaiFill } from "react-icons/ri";
-import { VscAzure } from "react-icons/vsc";
-
-const strengths = [
-  {
-    number: "01",
-    title: "Clear, practical problem solving",
-    description:
-      "I turn unclear needs and complicated systems into an understandable path forward.",
-  },
-  {
-    number: "02",
-    title: "Enterprise experience, personal approach",
-    description:
-      "I bring experience supporting clients, leading IT work, and working across teams, while staying close to the people the work affects.",
-  },
-  {
-    number: "03",
-    title: "From systems to the web",
-    description:
-      "My background spans cloud systems, technical support, and modern web development, helping me connect the big picture to the details.",
-  },
-];
 
 const metrics = [
   { value: "10+", label: "Years in technology" },
@@ -53,290 +10,215 @@ const metrics = [
   { value: "5", label: "Technical credentials" },
 ];
 
-type Technology = {
-  name: string;
-  icon: IconType;
-};
-
-const technologies: Technology[] = [
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "React", icon: SiReact },
-  { name: "Svelte", icon: SiSvelte },
-  { name: "Angular", icon: SiAngular },
-  { name: ".NET", icon: SiDotnet },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "Vercel", icon: SiVercel },
-  { name: "Azure", icon: VscAzure },
-  { name: "Supabase", icon: SiSupabase },
-  { name: "Microsoft SQL Server", icon: DiMsqlServer },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "MongoDB", icon: SiMongodb },
-  { name: "Microsoft 365", icon: FaMicrosoft },
-  { name: "Stripe", icon: SiStripe },
-  { name: "Contentful", icon: SiContentful },
-  { name: "Zendesk", icon: SiZendesk },
-  { name: "OpenAI", icon: RiOpenaiFill },
-  { name: "Claude", icon: SiAnthropic },
+const technologies = [
+  "Next.js",
+  "React",
+  "Svelte",
+  "Angular",
+  ".NET",
+  "Tailwind CSS",
+  "Vercel",
+  "Azure",
+  "Supabase",
+  "Microsoft SQL Server",
+  "PostgreSQL",
+  "MongoDB",
+  "Microsoft 365",
+  "Stripe",
+  "Contentful",
+  "Zendesk",
+  "OpenAI",
+  "Claude",
 ];
 
 const featuredProjects = [
   {
     title: "Templo Siloé",
-    eyebrow: "Live production site · Ozona, Texas",
+    eyebrow: "Ozona, Texas",
     description:
-      "A welcoming bilingual church presence that makes worship, prayer, family ministry, giving, and planning a visit easy to discover.",
+      "I built Templo Siloé’s website in English and Spanish so families can plan a visit, learn about the church, and find out how to get involved.",
     href: "https://templosiloe.org",
-    image: "/templosiloe.png",
+    image: "/portfolio/templosiloe-home.webp",
   },
   {
     title: "Brandon to Japan",
-    eyebrow: "Live production site · Missionary support",
+    eyebrow: "Missionary support",
     description:
-      "A warm, editorial home for Brandon Carrasco’s journey to Japan, bringing updates, prayer needs, and partnership opportunities into one clear experience.",
+      "I built this site for Brandon Carrasco so people could follow his journey to Japan, stay updated, and support his ministry.",
     href: "https://brandontojapan.org",
-    image: "/brandontojapan.jpg",
-    imagePosition: "center 28%",
+    image: "/portfolio/brandontojapan-home.webp",
   },
 ];
 
 export default function Home() {
   return (
-    <main className="bg-zinc-950 px-4 pb-16 sm:px-6 sm:pb-24">
+    <main className="px-4 sm:px-6">
       <HomeScrollReset />
-      <section className="mx-auto max-w-6xl pt-4 lg:pt-6">
-        <div className="grid overflow-hidden rounded-2xl border border-zinc-800 lg:grid-cols-12">
-          <div className="flex min-h-[32rem] flex-col justify-between bg-linear-to-br from-zinc-900 to-zinc-950 p-7 sm:min-h-[36rem] sm:p-10 lg:col-span-6 lg:min-h-[40rem] lg:p-12">
+      <section className="print-frame print-hero-frame -mx-4 sm:-mx-6">
+        <div className="print-shell print-hero">
+          <div className="print-hero-copy">
             <div>
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-                Andrew Posadas · Technology Professional &amp; Web Developer
+              <p className="print-label print-label--wide">
+                Andrew Posadas · IT Consultant &amp; Software Developer
               </p>
-              <h1 className="mt-6 max-w-xl text-4xl tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
-                A human approach to technology.
+              <h1 className="print-title print-stroke print-stroke--short">
+                <span>A human approach</span>{" "}<span>to technology.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
-                I help people and organizations turn complex ideas into
-                practical technology. With experience in enterprise consulting,
-                IT leadership, cloud systems, and web development, I bring a
-                thoughtful, hands-on approach to work that matters.
+              <p className="print-intro">
+                I’m an IT consultant and software developer who enjoys helping people make better use of technology.
               </p>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
-                className="rounded-full bg-green-200 px-5 py-3 text-sm font-medium text-zinc-950 transition hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-200"
-              >
+            <div className="print-actions">
+              <PrintLink href="/contact">
                 Get in touch
-              </Link>
-              <Link
-                href="/about"
-                className="rounded-full border border-zinc-700 px-5 py-3 text-sm font-medium text-zinc-100 transition hover:border-green-200/70 hover:text-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-200"
-              >
-                About me
-              </Link>
+              </PrintLink>
             </div>
           </div>
+        </div>
+        <div className="print-hero-artwork">
+          <Image
+            className="print-hero-scene"
+            src="/portfolio/hero-scene-brush-blue.webp"
+            alt="Andrew Posadas against a West Texas landscape"
+            width={1672}
+            height={660}
+            preload
+            sizes="(max-width: 720px) 175vw, 100vw"
+          />
+        </div>
+      </section>
 
-          <div className="relative min-h-[30rem] border-t border-zinc-800 bg-zinc-900 lg:col-span-6 lg:min-h-[40rem] lg:border-t-0 lg:border-l">
-            <Image
-              src="/andrew-hero.jpg"
-              alt="Andrew Posadas outdoors in West Texas"
-              fill
-              priority
-              className="object-cover object-[64%_center]"
-              quality={85}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-zinc-950/80 via-zinc-950/10 to-zinc-950/10" />
+      <section id="strengths" aria-label="Professional strengths" className="print-frame print-strengths print-edge--ridge -mx-4 scroll-mt-8 sm:-mx-6">
+        <div className="print-shell print-note">
+          <h2 className="print-heading print-stroke">I like figuring out why something isn’t working.</h2>
+          <div>
+            <p>
+              Sometimes the hardest part is knowing what questions to ask.
+              One of my favorite parts of consulting is getting to know the people
+              I work with and learning how they do their jobs.
+            </p>
+            <p>
+              My background is in IT support and cloud systems. I also write
+              software and build websites for businesses and nonprofits.
+            </p>
+            <PrintLink href="/about" variant="rule">More about me</PrintLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="print-frame -mx-4 sm:-mx-6" aria-labelledby="experience-title">
+        <div className="print-band print-edge--brush">
+          <div className="print-shell print-experience">
+            <header>
+              <p className="print-label">Experience at a glance</p>
+              <h2 id="experience-title" className="print-heading print-stroke">A foundation built over time</h2>
+              <p>I’ve spent over a decade working in technology, including leading IT at Christ Mission College and supporting enterprise clients at Valorem Reply.</p>
+              <PrintLink href="/experience" variant="rule">Explore my experience</PrintLink>
+            </header>
+            <dl>
+              {metrics.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="print-label">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <div className="print-shell print-tools">
+          <h3 className="print-label">Tools &amp; platforms</h3>
+          <ul>
+            {technologies.map((name) => <li key={name}>{name}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-title" className="print-frame print-work-landscape -mx-4 sm:-mx-6">
+        <div className="print-shell print-work">
+          <header className="print-work-heading">
+            <p className="print-label print-label--wide print-section-label">Selected work</p>
+            <h2 id="work-title" className="print-heading print-stroke">Websites I’ve built</h2>
+            <PrintLink href="/projects" variant="rule">View all projects</PrintLink>
+          </header>
+          <div className="print-projects">
+            {featuredProjects.map((project) => (
+              <Link
+                key={project.href}
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="print-project"
+                aria-label={`Visit site: ${project.title} (opens in a new tab)`}
+              >
+                <div className="print-laptop">
+                  <Image
+                    src={project.image}
+                    alt=""
+                    width={1344}
+                    height={790}
+                    unoptimized
+                  />
+                </div>
+                <p className="print-label">{project.eyebrow}</p>
+                <h3>{project.title}</h3>
+                <p className="print-project-description">{project.description}</p>
+                <span className="print-link print-link--rule">
+                  Visit site
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M3 15 15 3M4 3h11v11" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" aria-labelledby="approach-title" className="print-frame print-approach -mx-4 sm:-mx-6">
+        <div className="print-shell print-approach-columns">
+          <p className="print-label print-section-label">How I work</p>
+          <header>
+            <h2 id="approach-title" className="print-heading print-stroke">
+              Good technology starts with listening.
+            </h2>
+          </header>
+          <div className="print-approach-copy">
+            <p>
+              I like to understand what someone is trying to accomplish before
+              recommending a solution. Sometimes that means building something
+              new. Other times, it means making better use of what’s already there.
+            </p>
           </div>
         </div>
       </section>
 
       <section
-        id="strengths"
-        className="mx-auto max-w-6xl scroll-mt-8 pt-16 sm:pt-24"
+        id="assistant"
+        aria-labelledby="assistant-title"
+        className="print-frame print-band print-edge--brush print-assistant -mx-4 sm:-mx-6"
       >
-        <SectionHeading
-          eyebrow="Professional strengths"
-          title="What I bring to the work"
-        />
-
-        <RevealGroup className="mt-8 grid gap-4 md:grid-cols-3">
-          {strengths.map((strength) => (
-            <RevealItem key={strength.number}>
-              <article className="flex min-h-64 flex-col rounded-2xl border border-zinc-800 bg-zinc-900/60 p-7 sm:p-8">
-                <p className="text-[0.68rem] font-bold tracking-[0.18em] text-green-200/85">
-                  {strength.number}
-                </p>
-                <h3 className="mt-12 text-2xl tracking-[-0.035em] text-white">
-                  {strength.title}
-                </h3>
-                <p className="mt-4 text-sm leading-6 text-zinc-400">
-                  {strength.description}
-                </p>
-              </article>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </section>
-
-      <section className="mx-auto max-w-6xl pt-16 sm:pt-24">
-        <SectionHeading
-          eyebrow="Experience at a glance"
-          title="A foundation built over time"
-          description="Technical depth, consulting perspective, and continued investment in the tools that help teams move forward."
-          variant="split"
-        />
-
-        <RevealGroup as="dl" className="mt-4 grid gap-4 sm:grid-cols-3">
-          {metrics.map((metric) => (
-            <RevealItem
-              key={metric.label}
-              className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-7 sm:p-8"
-            >
-              <dd className="font-[family-name:var(--font-montserrat)] text-5xl font-bold tracking-[-0.06em] text-green-200 sm:text-6xl">
-                {metric.value}
-              </dd>
-              <dt className="mt-3 text-sm font-medium text-zinc-300">
-                {metric.label}
-              </dt>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <Reveal className="mt-10 border-t border-zinc-800 pt-8 sm:mt-12">
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-            Tools &amp; platforms
-          </p>
-          <ul className="mt-6 grid grid-cols-4 gap-y-7 sm:grid-cols-6 lg:grid-cols-[repeat(18,minmax(0,1fr))]">
-            {technologies.map((technology) => {
-              const Icon = technology.icon;
-
-              return (
-                <li
-                  key={technology.name}
-                  title={technology.name}
-                  className="grid place-items-center"
-                >
-                  <Icon
-                    aria-hidden="true"
-                    className="size-6 text-zinc-500 transition hover:text-green-200 sm:size-7"
-                  />
-                  <span className="sr-only">{technology.name}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-6xl pt-16 sm:pt-24">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Featured production work"
-          description="Live, public-facing experiences built to be useful every day."
-          variant="split"
-        />
-
-        <RevealGroup className="mt-6 grid gap-5 lg:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <RevealItem key={project.title}>
-              <Link
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card group project-card--featured"
-              >
-                <div
-                  className="project-card__image"
-                  style={{
-                    backgroundImage: `url(${project.image})`,
-                    backgroundPosition: project.imagePosition ?? "center",
-                  }}
-                />
-                <div className="project-card__wash" />
-                <div className="project-card__content">
-                  <p className="project-card__eyebrow">{project.eyebrow}</p>
-                  <div className="mt-auto">
-                    <h3 className="max-w-md text-3xl tracking-[-0.04em] text-white">
-                      {project.title}
-                    </h3>
-                    <p className="mt-3 max-w-lg text-sm leading-6 text-zinc-200">
-                      {project.description}
-                    </p>
-                    <span className="mt-5 inline-block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-green-200">
-                      Visit site
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </section>
-
-      <Reveal className="mx-auto max-w-6xl">
-        <section className="grid gap-10 border-y border-zinc-800 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-green-200/85">
-              How I work
-            </p>
-            <h2 className="mt-3 text-3xl tracking-[-0.04em] text-white sm:text-4xl">
-              Good technology starts with listening.
+        <div className="print-shell print-assistant-layout">
+          <header>
+            <p className="print-label print-label--wide">Interactive example</p>
+            <h2 id="assistant-title" className="print-heading print-stroke">
+              Ask about the work behind this site.
             </h2>
-          </div>
-          <div className="space-y-6 text-base leading-8 text-zinc-300 lg:col-span-6 lg:col-start-7 lg:text-lg">
-            <p>
-              From leading IT at Christ Mission College to supporting enterprise
-              clients at Valorem Reply, I&apos;ve learned that the best technical
-              work starts by understanding the people behind the need. I bring
-              patience, clear communication, and practical follow-through to
-              work that can otherwise feel complicated or out of reach.
-            </p>
-            <p>
-              Whether I&apos;m helping a team navigate a system, shape a new idea,
-              or build for the web, my goal is to make the next step
-              understandable and achievable.
-            </p>
-          </div>
-        </section>
-      </Reveal>
-
-      <section className="mx-auto max-w-6xl pt-16 sm:pt-24">
-        <SectionHeading
-          eyebrow="Interactive example"
-          title="Ask about the work behind this site."
-          description="This portfolio includes a small AI assistant built with the OpenAI API and context about my background, projects, and technical approach. It is an example of the kind of practical, thoughtful AI experience I can implement."
-        />
-        <Reveal className="mt-8">
+            <p>I built this assistant using the OpenAI API. You can ask it about my experience, the projects I’ve worked on, or how I built this site.</p>
+          </header>
           <HeroChat />
-        </Reveal>
+        </div>
       </section>
 
-      <section className="mx-auto max-w-6xl pt-16 sm:pt-24">
-        <Reveal className="relative min-h-[26rem] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60">
-          <Image
-            src="/coffee-connect.png"
-            alt=""
-            fill
-            className="pointer-events-none object-cover object-[50%_56%] brightness-[0.65]"
-            quality={80}
-            sizes="(min-width: 1280px) 1152px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-zinc-950/65 via-zinc-950/25 to-transparent" />
-          <div className="relative z-10 flex flex-col items-start p-7 sm:p-10 lg:p-12">
-            <SectionHeading
-              eyebrow="Let’s connect"
-              title="Have something in mind?"
-              description="Whether you’re building a team, shaping an idea, or looking for someone who can help make technology feel more approachable, I’d be glad to connect."
-            />
-            <Link
-              href="/contact"
-              className="mt-8 w-fit rounded-full bg-green-200 px-5 py-3 text-sm font-medium text-zinc-950 transition hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-200"
-            >
-              Get in touch
-            </Link>
+      <section id="connect" aria-labelledby="connect-title" className="print-frame print-connect -mx-4 sm:-mx-6">
+        <div className="print-shell print-connect-layout">
+          <div>
+            <p className="print-label print-label--wide">Let’s connect</p>
+            <h2 id="connect-title" className="print-heading">Have something in mind?</h2>
+            <p>If you have a project in mind or just want to talk through an idea, I’d be glad to hear from you.</p>
           </div>
-        </Reveal>
+          <PrintLink href="/contact">Get in touch</PrintLink>
+        </div>
       </section>
     </main>
   );
