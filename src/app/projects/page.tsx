@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import PrintLink from "@/components/PrintLink";
+import { brandonToJapan, temploSiloe } from "@/lib/featuredWebsites";
 
 export const metadata: Metadata = { title: "Projects | Andrew Posadas" };
 
@@ -12,24 +13,35 @@ type Project = {
   tags: string[];
 };
 
-type Website = Project & { image: string; layout: "left" | "center" };
+const spreads = {
+  left: {
+    heading: "pr-(--print-gutter) text-right",
+    frame: "w-[85%]",
+    crop: "-mt-[7.8%] w-full",
+    sizes: "(min-width: 1600px) 1360px, 85vw",
+  },
+  center: {
+    heading: "text-center",
+    frame: "mx-auto w-[89%]",
+    crop: "-mt-[11%] -ml-[3.2%] w-[106.4%]",
+    sizes: "(min-width: 1600px) 1520px, 95vw",
+  },
+};
+
+type Website = Project & { image: string; layout: keyof typeof spreads };
 
 const websites: Website[] = [
   {
-    title: "Templo Siloé",
+    ...temploSiloe,
     description:
       "A welcoming bilingual church presence that makes worship, prayer, family ministry, giving, and planning a visit easy to discover.",
-    href: "https://templosiloe.org",
-    image: "/portfolio/templosiloe-home.webp",
     tags: ["Bilingual", "Community", "Giving", "Responsive"],
     layout: "left",
   },
   {
-    title: "Brandon to Japan",
+    ...brandonToJapan,
     description:
       "A warm, editorial home for Brandon Carrasco’s journey to Japan—bringing updates, prayer needs, and partnership opportunities into one clear experience.",
-    href: "https://brandontojapan.org",
-    image: "/portfolio/brandontojapan-home.webp",
     tags: ["Storytelling", "Newsletter", "Support", "Mobile-first"],
     layout: "center",
   },
@@ -111,20 +123,20 @@ export default function Projects() {
           />
         </article>
         {websites.map((project) => {
-          const centered = project.layout === "center";
+          const spread = spreads[project.layout];
           return (
             <article key={project.href} className="py-10 md:py-16">
-              <h2 className={`print-title relative z-10 mb-[-.29em]! text-[min(10vw,7.3rem)]! ${centered ? "text-center" : "pr-(--print-gutter) text-right"}`}>
+              <h2 className={`print-title relative z-10 mb-[-.29em]! text-[min(10vw,7.3rem)]! ${spread.heading}`}>
                 {project.title}
               </h2>
-              <div className={`relative aspect-[2.1] overflow-hidden bg-[#e8e4dd] ${centered ? "mx-auto w-[89%]" : "w-[85%]"}`}>
+              <div className={`relative aspect-[2.1] overflow-hidden bg-[#e8e4dd] ${spread.frame}`}>
                 <Image
                   src={project.image}
                   alt={`${project.title} homepage`}
                   width={1344}
                   height={790}
-                  sizes={centered ? "(min-width: 1600px) 1520px, 95vw" : "(min-width: 1600px) 1360px, 85vw"}
-                  className={`max-w-none mix-blend-multiply grayscale ${centered ? "-mt-[11%] -ml-[3.2%] w-[106.4%]" : "-mt-[7.8%] w-full"}`}
+                  sizes={spread.sizes}
+                  className={`max-w-none mix-blend-multiply grayscale ${spread.crop}`}
                 />
               </div>
               <SiteCaption {...project} />

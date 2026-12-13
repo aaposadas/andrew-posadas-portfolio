@@ -20,7 +20,11 @@ export default function Navbar() {
         <Link href="/" className="print-mark" aria-label="Andrew Posadas home">AP</Link>
         <span className="print-rule" aria-hidden="true" />
         <div className="print-nav-links">
-          {links.map(({ href, label }) => <Link key={href} href={href} aria-current={href === pathname ? "page" : undefined}>{label}</Link>)}
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={href === pathname ? "page" : undefined}>
+              {label}
+            </Link>
+          ))}
         </div>
       </nav>
     </header>

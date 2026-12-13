@@ -3,7 +3,19 @@
 import { useState } from "react";
 import { consultingPlans, type ConsultingPlan } from "@/lib/consulting";
 
-const featureOptions = ["Contact forms", "Events/calendar", "Donations/payments", "CMS/content editing", "Blog/news", "Authentication/member area", "Analytics", "Existing-site migration", "Third-party integrations", "Not sure", "Other"];
+const featureOptions = [
+  "Contact forms",
+  "Events/calendar",
+  "Donations/payments",
+  "CMS/content editing",
+  "Blog/news",
+  "Authentication/member area",
+  "Analytics",
+  "Existing-site migration",
+  "Third-party integrations",
+  "Not sure",
+  "Other",
+];
 const fieldClass =
   "block w-full min-w-0 min-h-11 rounded-none border-b border-[#807466] bg-transparent py-2 text-base font-normal placeholder:text-[#685e54] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--print-red)";
 const labelClass = "block min-w-0 text-sm font-semibold";
@@ -11,18 +23,24 @@ const labelClass = "block min-w-0 text-sm font-semibold";
 export default function IntakeForm({ selectedPlan }: { selectedPlan?: ConsultingPlan["slug"] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState("");
-  const [plan, setPlan] = useState(selectedPlan ?? "");
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
     setError("");
-    const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    const features = new FormData(form).getAll("features").map(String);
+    const form = new FormData(event.currentTarget);
+    const data = Object.fromEntries(form);
+    const features = form.getAll("features").map(String);
     try {
-      const response = await fetch("/api/consulting-request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, features }) });
-      if (!response.ok) throw new Error((await response.json()).error ?? "Unable to submit your request.");
+      const response = await fetch("/api/consulting-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, features }),
+      });
+      if (!response.ok) {
+        const { error } = await response.json();
+        throw new Error(error ?? "Unable to submit your request.");
+      }
       window.location.assign("/consulting/request-received");
     } catch (submissionError) {
       setStatus("error");
@@ -41,21 +59,34 @@ export default function IntakeForm({ selectedPlan }: { selectedPlan?: Consulting
           id="plan"
           className={`${fieldClass} print-heading text-[clamp(1.25rem,7.5vw,1.65rem)]! lg:text-[clamp(1.65rem,3vw,2.7rem)]! leading-snug!`}
           name="plan"
-          onChange={(event) => setPlan(event.target.value)}
+          defaultValue={selectedPlan ?? ""}
           required
-          value={plan}
         >
           <option disabled value="">Select a service</option>
-          {consultingPlans.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+          {consultingPlans.map(({ slug, name }) => (
+            <option key={slug} value={slug}>{name}</option>
+          ))}
         </select>
       </div>
       <fieldset className="min-w-0">
         <legend className="print-label mb-5">Contact details</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <label className={labelClass}>Full name<input className={fieldClass} name="name" autoComplete="name" required /></label>
-          <label className={labelClass}>Organization name (if applicable)<input className={fieldClass} name="organization" autoComplete="organization" /></label>
-          <label className={labelClass}>Email<input className={fieldClass} name="email" required type="email" autoComplete="email" /></label>
-          <label className={labelClass}>Phone (optional)<input className={fieldClass} name="phone" type="tel" autoComplete="tel" /></label>
+          <label className={labelClass}>
+            Full name
+            <input className={fieldClass} name="name" autoComplete="name" required />
+          </label>
+          <label className={labelClass}>
+            Organization name (if applicable)
+            <input className={fieldClass} name="organization" autoComplete="organization" />
+          </label>
+          <label className={labelClass}>
+            Email
+            <input className={fieldClass} name="email" required type="email" autoComplete="email" />
+          </label>
+          <label className={labelClass}>
+            Phone (optional)
+            <input className={fieldClass} name="phone" type="tel" autoComplete="tel" />
+          </label>
         </div>
       </fieldset>
       <fieldset className="min-w-0">

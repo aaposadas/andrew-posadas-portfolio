@@ -3,6 +3,7 @@ import Link from "next/link";
 import HeroChat from "@/components/home/HeroChat";
 import PrintLink from "@/components/PrintLink";
 import HomeScrollReset from "@/components/home/HomeScrollReset";
+import { brandonToJapan, temploSiloe } from "@/lib/featuredWebsites";
 
 const metrics = [
   { value: "10+", label: "Years in technology" },
@@ -33,20 +34,16 @@ const technologies = [
 
 const featuredProjects = [
   {
-    title: "Templo Siloé",
+    ...temploSiloe,
     eyebrow: "Ozona, Texas",
     description:
       "I built Templo Siloé’s website in English and Spanish so families can plan a visit, learn about the church, and find out how to get involved.",
-    href: "https://templosiloe.org",
-    image: "/portfolio/templosiloe-home.webp",
   },
   {
-    title: "Brandon to Japan",
+    ...brandonToJapan,
     eyebrow: "Missionary support",
     description:
       "I built this site for Brandon Carrasco so people could follow his journey to Japan, stay updated, and support his ministry.",
-    href: "https://brandontojapan.org",
-    image: "/portfolio/brandontojapan-home.webp",
   },
 ];
 
