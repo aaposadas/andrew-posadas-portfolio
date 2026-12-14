@@ -220,7 +220,7 @@
 }
 /* Keep the paper tint on monochrome prints, not on the color screenshot. */
 [data-thumbnail] img { filter:grayscale(var(--desaturate, 1)); }
-article [data-thumbnail] { background-color:var(--thumbnail-paper, #e8e4dd); }
+[data-thumbnail="paper"] { background-color:var(--thumbnail-paper, #e8e4dd); }
 [data-website]:is(:focus-visible, :has(:focus-visible)) [data-thumbnail] {
   --desaturate:0;
   --thumbnail-paper:white;
@@ -238,8 +238,9 @@ article [data-thumbnail] { background-color:var(--thumbnail-paper, #e8e4dd); }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-thumbnail] img { transition:filter 550ms ease; }
-  article [data-thumbnail] { transition:background-color 550ms ease; }
+  [data-thumbnail] { --thumbnail-transition:550ms ease; }
+  [data-thumbnail] img { transition:filter var(--thumbnail-transition); }
+  [data-thumbnail="paper"] { transition:background-color var(--thumbnail-transition); }
 }
 .print-laptop {
   position:relative;
@@ -440,7 +441,7 @@ article [data-thumbnail] { background-color:var(--thumbnail-paper, #e8e4dd); }
 @media (prefers-reduced-motion: no-preference) {
   .print-trail { animation:print-trace 850ms ease-in-out 350ms backwards; }
   .print-enter[data-reveal], .print-enter > [data-plate],
-  :is([data-scene="home"], [data-scene="family"], [data-scene="trail"]) > [data-plate] {
+  [data-entrance="load"] > [data-plate] {
     animation:print-arrive var(--duration, 520ms) cubic-bezier(.22,.65,.32,1) var(--delay, 0ms) backwards;
   }
   .print-enter[data-reveal]:is(:focus-within, :target) { animation-duration:0s; }

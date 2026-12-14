@@ -103,9 +103,10 @@ export default function Projects() {
             Christ Mission College
           </h2>
           <div className="flex justify-end">
-            <div data-thumbnail className="aspect-[2.1] w-[85%] overflow-hidden">
+            <div data-thumbnail="paper" className="aspect-[2.1] w-[85%] overflow-hidden">
               <Image
                 data-reveal="right"
+                data-entrance="scroll"
                 src="/portfolio/cmctx-home.webp"
                 alt="Christ Mission College homepage"
                 width={1440}
@@ -131,9 +132,10 @@ export default function Projects() {
               <h2 className={`print-title relative z-10 mb-[-.29em]! text-[min(10vw,7.3rem)]! ${spread.heading}`}>
                 {project.title}
               </h2>
-              <div data-thumbnail className={`relative aspect-[2.1] overflow-hidden ${spread.frame}`}>
+              <div data-thumbnail="paper" className={`relative aspect-[2.1] overflow-hidden ${spread.frame}`}>
                 <Image
                   data-reveal="left"
+                  data-entrance="scroll"
                   src={project.image}
                   alt={`${project.title} homepage`}
                   width={1344}
