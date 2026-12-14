@@ -1,3 +1,4 @@
+import PrintCollage from "@/components/PrintCollage";
 import Image from "next/image";
 import Link from "next/link";
 import HeroChat from "@/components/home/HeroChat";
@@ -74,20 +75,16 @@ export default function Home() {
           </div>
         </div>
         <div className="print-hero-artwork">
-          <Image
-            className="print-hero-scene"
-            src="/portfolio/hero-scene-brush-blue.webp"
+          <PrintCollage
+            scene="home"
+            className="print-hero-scene aspect-[1672/660]"
             alt="Andrew Posadas against a West Texas landscape"
-            width={1672}
-            height={660}
-            preload
-            sizes="(max-width: 720px) 175vw, 100vw"
           />
         </div>
       </section>
 
       <section id="strengths" aria-label="Professional strengths" className="print-frame print-strengths print-edge--ridge -mx-4 scroll-mt-8 sm:-mx-6">
-        <div className="print-shell print-note">
+        <div data-reveal className="print-shell print-note">
           <h2 className="print-heading print-stroke">I like figuring out why something isn’t working.</h2>
           <div>
             <p>
@@ -106,7 +103,7 @@ export default function Home() {
 
       <section className="print-frame -mx-4 sm:-mx-6" aria-labelledby="experience-title">
         <div className="print-band print-edge--brush">
-          <div className="print-shell print-experience">
+          <div data-reveal className="print-shell print-experience">
             <header>
               <p className="print-label">Experience at a glance</p>
               <h2 id="experience-title" className="print-heading print-stroke">A foundation built over time</h2>
@@ -123,7 +120,7 @@ export default function Home() {
             </dl>
           </div>
         </div>
-        <div className="print-shell print-tools">
+        <div data-reveal className="print-shell print-tools">
           <h3 className="print-label">Tools &amp; platforms</h3>
           <ul>
             {technologies.map((name) => <li key={name}>{name}</li>)}
@@ -133,7 +130,7 @@ export default function Home() {
 
       <section id="work" aria-labelledby="work-title" className="print-frame print-work-landscape -mx-4 sm:-mx-6">
         <div className="print-shell print-work">
-          <header className="print-work-heading">
+          <header data-reveal className="print-work-heading">
             <p className="print-label print-label--wide print-section-label">Selected work</p>
             <h2 id="work-title" className="print-heading print-stroke">Websites I’ve built</h2>
             <PrintLink href="/projects" variant="rule">View all projects</PrintLink>
@@ -145,6 +142,7 @@ export default function Home() {
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-reveal
                 className="print-project"
                 aria-label={`Visit site: ${project.title} (opens in a new tab)`}
               >
@@ -173,7 +171,7 @@ export default function Home() {
       </section>
 
       <section id="approach" aria-labelledby="approach-title" className="print-frame print-approach -mx-4 sm:-mx-6">
-        <div className="print-shell print-approach-columns">
+        <div data-reveal className="print-shell print-approach-columns">
           <p className="print-label print-section-label">How I work</p>
           <header>
             <h2 id="approach-title" className="print-heading print-stroke">
@@ -195,7 +193,7 @@ export default function Home() {
         aria-labelledby="assistant-title"
         className="print-frame print-band print-edge--brush print-assistant -mx-4 sm:-mx-6"
       >
-        <div className="print-shell print-assistant-layout">
+        <div data-reveal className="print-shell print-assistant-layout">
           <header>
             <p className="print-label print-label--wide">Interactive example</p>
             <h2 id="assistant-title" className="print-heading print-stroke">
@@ -208,7 +206,7 @@ export default function Home() {
       </section>
 
       <section id="connect" aria-labelledby="connect-title" className="print-frame print-connect -mx-4 sm:-mx-6">
-        <div className="print-shell print-connect-layout">
+        <div data-reveal className="print-shell print-connect-layout">
           <div>
             <p className="print-label print-label--wide">Let’s connect</p>
             <h2 id="connect-title" className="print-heading">Have something in mind?</h2>

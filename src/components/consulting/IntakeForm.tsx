@@ -68,7 +68,7 @@ export default function IntakeForm({ selectedPlan }: { selectedPlan?: Consulting
           ))}
         </select>
       </div>
-      <fieldset className="min-w-0">
+      <fieldset data-reveal className="min-w-0">
         <legend className="print-label mb-5">Contact details</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <label className={labelClass}>
@@ -89,7 +89,7 @@ export default function IntakeForm({ selectedPlan }: { selectedPlan?: Consulting
           </label>
         </div>
       </fieldset>
-      <fieldset className="min-w-0">
+      <fieldset data-reveal className="min-w-0">
         <legend className="print-label mb-5">Project details</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <label className={`${labelClass} sm:col-span-2`}>
@@ -120,7 +120,7 @@ export default function IntakeForm({ selectedPlan }: { selectedPlan?: Consulting
           </label>
         </div>
       </fieldset>
-      <fieldset className="min-w-0">
+      <fieldset data-reveal className="min-w-0">
         <legend className="print-label">Desired features</legend>
         <p className="mt-2 text-sm">These help with discovery and do not promise inclusion in a package.</p>
         <div className="mt-3 grid gap-x-4 sm:grid-cols-2">

@@ -1,3 +1,4 @@
+import PrintCollage from "@/components/PrintCollage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -104,6 +105,7 @@ export default function Projects() {
           <div className="flex justify-end">
             <div className="aspect-[2.1] w-[85%] overflow-hidden bg-[#e8e4dd]">
               <Image
+                data-reveal="right"
                 src="/portfolio/cmctx-home.webp"
                 alt="Christ Mission College homepage"
                 width={1440}
@@ -131,6 +133,7 @@ export default function Projects() {
               </h2>
               <div className={`relative aspect-[2.1] overflow-hidden bg-[#e8e4dd] ${spread.frame}`}>
                 <Image
+                  data-reveal="left"
                   src={project.image}
                   alt={`${project.title} homepage`}
                   width={1344}
@@ -149,7 +152,7 @@ export default function Projects() {
           <h2 className="print-heading print-stroke">Applications</h2>
           <div className="mt-3 divide-y divide-(--print-line-inverse)/40">
             {applications.map(({ title, description, tags, href }) => (
-              <article key={href} className="grid gap-x-10 gap-y-3 py-8 md:grid-cols-[1fr_auto] md:py-10">
+              <article data-reveal key={href} className="grid gap-x-10 gap-y-3 py-8 md:grid-cols-[1fr_auto] md:py-10">
                 <div>
                   <h3 className="print-heading text-[clamp(1.85rem,3vw,2.75rem)]! leading-tight!">{title}</h3>
                   <p className="mt-2 max-w-[60ch] text-pretty">{description}</p>
@@ -168,17 +171,13 @@ export default function Projects() {
         </div>
       </section>
       <section className="mx-auto max-w-[1600px] min-[721px]:grid min-[721px]:grid-cols-[44%_50%] min-[721px]:items-center">
-        <div className="px-[6%] pt-9 min-[721px]:py-8 min-[721px]:pr-0 min-[721px]:pl-[18%]">
+        <div data-reveal className="px-[6%] pt-9 min-[721px]:py-8 min-[721px]:pr-0 min-[721px]:pl-[18%]">
           <h2 className="print-heading mb-5 max-w-[10ch] text-[min(13vw,5.125rem)]! text-balance min-[721px]:mb-7 min-[721px]:text-[min(5.7vw,5.125rem)]!">Have a project in mind?</h2>
           <PrintLink href="/contact">Get in touch</PrintLink>
         </div>
-        <Image
-          src="/portfolio/pear-cut.webp"
-          alt=""
-          width={1440}
-          height={1024}
-          sizes="(max-width: 720px) 100vw, (min-width: 1600px) 800px, 50vw"
-          className="h-auto w-full self-end mix-blend-multiply"
+        <PrintCollage
+          scene="cactus"
+          className="aspect-[1440/1024] w-full self-end mix-blend-multiply"
         />
       </section>
     </main>

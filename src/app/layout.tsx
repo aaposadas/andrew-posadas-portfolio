@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Caslon_Display, Manrope, Montserrat, Roboto } from "next/font/google";
 import "./globals.css";
 import "./print.css";
+import PrintMotion from "@/components/PrintMotion";
 import Navbar from "../components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
@@ -51,6 +52,7 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
+        <PrintMotion />
         <Analytics />
         <SpeedInsights />
         <Footer />
