@@ -2,7 +2,7 @@
 
 import type { FormEvent } from "react";
 import { useState } from "react";
-import Image from "next/image";
+import PrintCollage from "@/components/PrintCollage";
 
 const socialLinks = [
   {
@@ -159,7 +159,7 @@ export default function Contact() {
             </div>
           </div>
         </form>
-        <aside className="mt-7 text-sm" aria-label="Start a conversation">
+        <aside data-reveal className="mt-7 text-sm" aria-label="Start a conversation">
           <a href="mailto:andrewposadas5@gmail.com" className="font-semibold underline decoration-(--print-red) underline-offset-4">
             andrewposadas5@gmail.com
           </a>
@@ -175,13 +175,9 @@ export default function Contact() {
           </ul>
         </aside>
       </div>
-      <Image
-        src="/portfolio/contact-yucca.webp"
-        alt=""
-        width={1200}
-        height={1320}
-        sizes="(max-width: 767px) 100vw, (min-width: 1600px) 774px, 49vw"
-        className="h-auto w-full self-end mix-blend-multiply"
+      <PrintCollage
+        scene="contact"
+        className="aspect-[1200/1320] w-full self-end mix-blend-multiply"
       />
     </main>
   );

@@ -1,5 +1,5 @@
+import PrintCollage from "@/components/PrintCollage";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import PrintLink from "@/components/PrintLink";
 
@@ -22,19 +22,15 @@ export default function About() {
           </p>
         </div>
         <div className="overflow-clip">
-          <Image
-            src="/portfolio/family-slate.webp"
+          <PrintCollage
+            scene="family"
+            className="ml-[-10%] aspect-[1800/1332] w-[110%] md:ml-0 md:w-full"
             alt="Andrew Posadas with his wife and daughter"
-            width={1800}
-            height={1332}
-            sizes="(min-width: 1680px) 975px, (min-width: 768px) 58vw, 110vw"
-            preload
-            className="ml-[-10%] h-auto w-[110%] max-w-none md:ml-0 md:w-full"
           />
         </div>
       </header>
 
-      <section className="print-shell print-note py-[clamp(2.5rem,5vw,5rem)]!">
+      <section data-reveal className="print-shell print-note py-[clamp(2.5rem,5vw,5rem)]!">
         <div>
           <p className="print-label mb-3">What matters to me</p>
           <h2 className="print-heading print-stroke">Family, integrity, and compassion.</h2>
@@ -52,16 +48,16 @@ export default function About() {
       </section>
 
       <blockquote className="print-band print-edge--brush bg-[#3e5866]! bg-blend-soft-light">
-        <div className="print-shell py-8 lg:py-12">
+        <div data-reveal className="print-shell py-8 lg:py-12">
           <p className="mx-auto max-w-[42ch] text-center font-(family-name:--print-display) text-[clamp(1.8rem,3.3vw,3.5rem)] leading-[1.1] text-balance">
-                         “I love moments of connection and relationship, where we
+            “I love moments of connection and relationship, where we
             are able to see each other as people and work together toward an end
             goal.”
           </p>
         </div>
       </blockquote>
 
-      <section className="print-shell print-note py-[clamp(2.5rem,5vw,5rem)]!">
+      <section data-reveal className="print-shell print-note py-[clamp(2.5rem,5vw,5rem)]!">
         <div>
           <p className="print-label mb-3">Where it started</p>
           <h2 className="print-heading print-stroke">Helping people make technology work.</h2>
@@ -86,7 +82,7 @@ export default function About() {
       </section>
 
       <section className="bg-(--print-sand)">
-        <div className="print-shell py-14">
+        <div data-reveal className="print-shell py-14">
           <p className="print-label print-section-label after:border-[#537180]">Next step</p>
           <h2 className="print-heading text-balance">Learn more about my experience.</h2>
           <div className="print-actions">

@@ -1,3 +1,4 @@
+import PrintCollage from "@/components/PrintCollage";
 import type { Metadata } from "next";
 import PrintLink from "@/components/PrintLink";
 
@@ -70,8 +71,10 @@ export default function Experience() {
           </p>
         </div>
         <nav aria-label="Jump to a role by start year" className="relative isolate mt-5 aspect-[720/510] md:mt-0">
-          <div aria-hidden="true" className="absolute -inset-x-[1%] -top-[7%] -bottom-[10%] -z-20 bg-(--print-paper) bg-[url('/portfolio/trail-no-sun.webp')] bg-size-[100%_100%] bg-blend-multiply" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[url('/portfolio/career-trail.svg')] bg-contain bg-no-repeat" />
+          <div className="absolute -inset-x-[1%] -top-[7%] -bottom-[10%] -z-20">
+            <PrintCollage scene="trail" className="h-full w-full" />
+          </div>
+          <div aria-hidden="true" className="print-trail absolute inset-0 -z-10 bg-[url('/portfolio/career-trail.svg')] bg-contain bg-no-repeat" />
           {roles.toReversed().map((role) => (
             <a
               key={role.year}
@@ -87,7 +90,7 @@ export default function Experience() {
       </header>
 
       <section className="bg-(--print-sand) py-10">
-        <div className="print-shell">
+        <div data-reveal className="print-shell">
           <p className="print-label text-(--print-red)">Professional snapshot</p>
           <h2 className="print-heading mt-3 text-balance">Bridging support, engineering, and AI.</h2>
           <div className="mt-6 grid gap-5 text-pretty md:grid-cols-2 md:gap-12">
@@ -110,12 +113,14 @@ export default function Experience() {
       </section>
 
       <section className="print-shell py-12">
-        <p className="print-label print-section-label">Career timeline</p>
-        <h2 className="print-heading mt-6 text-balance">A path built through real responsibility.</h2>
-        <p className="max-w-[65ch] text-pretty">From leading day-to-day IT operations to resolving complex product issues and building better support systems.</p>
+        <header data-reveal>
+          <p className="print-label print-section-label">Career timeline</p>
+          <h2 className="print-heading mt-6 text-balance">A path built through real responsibility.</h2>
+          <p className="max-w-[65ch] text-pretty">From leading day-to-day IT operations to resolving complex product issues and building better support systems.</p>
+        </header>
         <ol className="mt-10 space-y-10">
           {roles.map((role) => (
-            <li id={`role-${role.year}`} key={role.year} className="grid scroll-mt-8 gap-4 md:grid-cols-[1fr_2fr_3fr] md:gap-6">
+            <li data-reveal id={`role-${role.year}`} key={role.year} className="grid scroll-mt-8 gap-4 md:grid-cols-[1fr_2fr_3fr] md:gap-6">
               <span aria-hidden="true" className="hidden font-(family-name:--print-display) text-[clamp(2rem,5vw,5rem)] leading-none text-(--print-red) md:block">{role.year}</span>
               <div>
                 <p className="print-label">{role.dates}</p>
@@ -133,7 +138,7 @@ export default function Experience() {
 
       <div className="print-edge--ridge" aria-hidden="true" />
       <section className="print-band print-edge--brush">
-        <div className="print-shell grid gap-8 py-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
+        <div data-reveal className="print-shell grid gap-8 py-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
           <div>
             <p className="print-label">Credentials &amp; education</p>
             <h2 className="print-heading print-stroke mt-4 text-balance">A foundation that keeps growing.</h2>
@@ -158,7 +163,7 @@ export default function Experience() {
       </section>
 
       <section>
-        <div className="print-shell pt-8 pb-16">
+        <div data-reveal className="print-shell pt-8 pb-16">
           <p className="print-label print-section-label">Next step</p>
           <h2 className="print-heading text-balance">Let’s keep the conversation going.</h2>
           <p className="text-pretty">Explore the work I’ve built, or get in touch if you think my background could be a fit for your team.</p>

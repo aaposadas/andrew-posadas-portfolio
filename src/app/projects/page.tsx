@@ -1,3 +1,4 @@
+import PrintCollage from "@/components/PrintCollage";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -97,20 +98,22 @@ export default function Projects() {
       <h1 className="sr-only">Selected projects</h1>
       <a href="#applications" className="sr-only focus:not-sr-only">Skip to applications</a>
       <div className="mx-auto max-w-[1600px] pb-12">
-        <article className="pt-10 pb-8 md:pt-16" aria-labelledby="college-title">
+        <article data-website className="pt-10 pb-8 md:pt-16" aria-labelledby="college-title">
           <h2 id="college-title" className="print-title relative z-10 ml-[5.5%] mb-[-.32em]! text-[min(9vw,7.3rem)]!">
             Christ Mission College
           </h2>
           <div className="flex justify-end">
-            <div className="aspect-[2.1] w-[85%] overflow-hidden bg-[#e8e4dd]">
+            <div data-thumbnail="paper" className="aspect-[2.1] w-[85%] overflow-hidden">
               <Image
+                data-reveal="right"
+                data-entrance="scroll"
                 src="/portfolio/cmctx-home.webp"
                 alt="Christ Mission College homepage"
                 width={1440}
                 height={804}
                 sizes="(min-width: 1600px) 1360px, 85vw"
                 preload
-                className="-mt-[8.2%] w-full mix-blend-multiply grayscale"
+                className="-mt-[8.2%] w-full mix-blend-multiply"
               />
             </div>
           </div>
@@ -125,18 +128,20 @@ export default function Projects() {
         {websites.map((project) => {
           const spread = spreads[project.layout];
           return (
-            <article key={project.href} className="py-10 md:py-16">
+            <article data-website key={project.href} className="py-10 md:py-16">
               <h2 className={`print-title relative z-10 mb-[-.29em]! text-[min(10vw,7.3rem)]! ${spread.heading}`}>
                 {project.title}
               </h2>
-              <div className={`relative aspect-[2.1] overflow-hidden bg-[#e8e4dd] ${spread.frame}`}>
+              <div data-thumbnail="paper" className={`relative aspect-[2.1] overflow-hidden ${spread.frame}`}>
                 <Image
+                  data-reveal="left"
+                  data-entrance="scroll"
                   src={project.image}
                   alt={`${project.title} homepage`}
                   width={1344}
                   height={790}
                   sizes={spread.sizes}
-                  className={`max-w-none mix-blend-multiply grayscale ${spread.crop}`}
+                  className={`max-w-none mix-blend-multiply ${spread.crop}`}
                 />
               </div>
               <SiteCaption {...project} />
@@ -149,7 +154,7 @@ export default function Projects() {
           <h2 className="print-heading print-stroke">Applications</h2>
           <div className="mt-3 divide-y divide-(--print-line-inverse)/40">
             {applications.map(({ title, description, tags, href }) => (
-              <article key={href} className="grid gap-x-10 gap-y-3 py-8 md:grid-cols-[1fr_auto] md:py-10">
+              <article data-reveal key={href} className="grid gap-x-10 gap-y-3 py-8 md:grid-cols-[1fr_auto] md:py-10">
                 <div>
                   <h3 className="print-heading text-[clamp(1.85rem,3vw,2.75rem)]! leading-tight!">{title}</h3>
                   <p className="mt-2 max-w-[60ch] text-pretty">{description}</p>
@@ -168,17 +173,13 @@ export default function Projects() {
         </div>
       </section>
       <section className="mx-auto max-w-[1600px] min-[721px]:grid min-[721px]:grid-cols-[44%_50%] min-[721px]:items-center">
-        <div className="px-[6%] pt-9 min-[721px]:py-8 min-[721px]:pr-0 min-[721px]:pl-[18%]">
+        <div data-reveal className="px-[6%] pt-9 min-[721px]:py-8 min-[721px]:pr-0 min-[721px]:pl-[18%]">
           <h2 className="print-heading mb-5 max-w-[10ch] text-[min(13vw,5.125rem)]! text-balance min-[721px]:mb-7 min-[721px]:text-[min(5.7vw,5.125rem)]!">Have a project in mind?</h2>
           <PrintLink href="/contact">Get in touch</PrintLink>
         </div>
-        <Image
-          src="/portfolio/pear-cut.webp"
-          alt=""
-          width={1440}
-          height={1024}
-          sizes="(max-width: 720px) 100vw, (min-width: 1600px) 800px, 50vw"
-          className="h-auto w-full self-end mix-blend-multiply"
+        <PrintCollage
+          scene="cactus"
+          className="aspect-[1440/1024] w-full self-end mix-blend-multiply"
         />
       </section>
     </main>

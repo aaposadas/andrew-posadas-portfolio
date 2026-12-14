@@ -25,7 +25,7 @@ export default function ConsultingPage() {
       </header>
 
       <section className="print-band print-edge--brush" aria-labelledby="availability-heading">
-        <div className="print-shell flex flex-wrap items-center justify-between gap-6 pt-9 pb-6">
+        <div data-reveal className="print-shell flex flex-wrap items-center justify-between gap-6 pt-9 pb-6">
           <div className="max-w-[60ch]">
             <p className="print-label">Current availability</p>
             <h2 id="availability-heading" className="print-heading my-3 text-balance text-[clamp(2rem,3vw,3rem)]!">
@@ -52,10 +52,12 @@ export default function ConsultingPage() {
       </section>
 
       <section className="print-shell pt-10" aria-labelledby="packages-heading">
-        <p className="print-label text-(--print-red)">Service packages</p>
-        <h2 id="packages-heading" className="print-heading mt-3 mb-8">Choose a starting point.</h2>
+        <header data-reveal>
+          <p className="print-label text-(--print-red)">Service packages</p>
+          <h2 id="packages-heading" className="print-heading mt-3 mb-8">Choose a starting point.</h2>
+        </header>
         {consultingPlans.map((plan) => (
-          <article key={plan.slug} className="grid gap-6 border-t border-(--print-line) py-9 lg:grid-cols-[42%_1fr] lg:gap-[6%] lg:py-12">
+          <article data-reveal key={plan.slug} className="grid gap-6 border-t border-(--print-line) py-9 lg:grid-cols-[42%_1fr] lg:gap-[6%] lg:py-12">
             <div>
               <h3 className="print-heading text-[clamp(2rem,3.25vw,3.25rem)]!">{plan.name}</h3>
               <p className="mt-2 mb-6 text-lg italic text-(--print-red)">{plan.tagline}</p>
