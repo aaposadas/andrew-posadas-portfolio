@@ -18,14 +18,12 @@ const spreads = {
   left: {
     heading: "pr-(--print-gutter) text-right",
     frame: "w-[85%]",
-    crop: "-mt-[7.8%] w-full",
     sizes: "(min-width: 1600px) 1360px, 85vw",
   },
   center: {
     heading: "text-center",
     frame: "mx-auto w-[89%]",
-    crop: "-mt-[11%] -ml-[3.2%] w-[106.4%]",
-    sizes: "(min-width: 1600px) 1520px, 95vw",
+    sizes: "(min-width: 1600px) 1424px, 89vw",
   },
 };
 
@@ -35,15 +33,15 @@ const websites: Website[] = [
   {
     ...temploSiloe,
     description:
-      "A welcoming bilingual church presence that makes worship, prayer, family ministry, giving, and planning a visit easy to discover.",
-    tags: ["Bilingual", "Community", "Giving", "Responsive"],
+      "I built Templo Siloé’s first-visit guide around the questions families ask before Sunday. They can find service times, get directions and see what to expect during worship in English or Spanish.",
+    tags: ["English & Spanish", "Visitor guide", "Online giving"],
     layout: "left",
   },
   {
     ...brandonToJapan,
     description:
-      "A warm, editorial home for Brandon Carrasco’s journey to Japan—bringing updates, prayer needs, and partnership opportunities into one clear experience.",
-    tags: ["Storytelling", "Newsletter", "Support", "Mobile-first"],
+      "Brandon can now share updates with his supporters on his own schedule. I built a private editor where he can sign in, write a newsletter and publish it on his site like a blog post.",
+    tags: ["Newsletter publishing", "Authentication", "Supabase"],
     layout: "center",
   },
 ];
@@ -52,23 +50,23 @@ const applications: Project[] = [
   {
     title: "Catfe",
     description:
-      "An e-commerce experience with payment processing, authentication, and a polished product-first interface.",
+      "I gave Catfe customers a choice at checkout. They can pay through Stripe as a guest or create an account to keep track of past orders.",
     href: "https://github.com/aaposadas/stripe-estore-app",
-    tags: ["Svelte 5", "PostgreSQL", "Stripe API", "Auth"],
+    tags: ["Guest checkout", "Stripe", "SvelteKit", "PostgreSQL"],
   },
   {
     title: "BookInventory",
     description:
-      "A full-stack catalog and inventory system with Google Books discovery and user authentication.",
+      "Typing in every title and author gets old fast. I connected BookInventory to Google Books so you can add a book to your collection with just its ISBN.",
     href: "https://github.com/aaposadas/book-inventory-app",
-    tags: ["Angular 19", "ASP.NET Core", "MongoDB", "Google Books"],
+    tags: ["ISBN lookup", "Google Books", "Angular", "ASP.NET Core"],
   },
   {
     title: "Andrew Was Here",
     description:
-      "A modern CMS-powered blog that pairs expressive motion with a flexible editorial workflow.",
+      "I connected my blog to Contentful so I can write and publish in one place. Next.js turns each post into a page without me having to touch the code.",
     href: "https://github.com/aaposadas/andrew-was-here-blog",
-    tags: ["Next.js", "Tailwind CSS", "Contentful", "Lottie"],
+    tags: ["Blog publishing", "Contentful", "Next.js"],
   },
 ];
 
@@ -99,11 +97,11 @@ export default function Projects() {
       <a href="#applications" className="sr-only focus:not-sr-only">Skip to applications</a>
       <div className="mx-auto max-w-[1600px] pb-12">
         <article data-website className="pt-10 pb-8 md:pt-16" aria-labelledby="college-title">
-          <h2 id="college-title" className="print-title relative z-10 ml-[5.5%] mb-[-.32em]! text-[min(9vw,7.3rem)]!">
+          <h2 id="college-title" className="print-title ml-[5.5%] mb-[.14em]! text-[min(9vw,7.3rem)]!">
             Christ Mission College
           </h2>
           <div className="flex justify-end">
-            <div data-thumbnail="paper" className="aspect-[2.1] w-[85%] overflow-hidden">
+            <div data-thumbnail="paper" className="w-[85%] overflow-hidden">
               <Image
                 data-reveal="right"
                 data-entrance="scroll"
@@ -113,15 +111,15 @@ export default function Projects() {
                 height={804}
                 sizes="(min-width: 1600px) 1360px, 85vw"
                 preload
-                className="-mt-[8.2%] w-full mix-blend-multiply"
+                className="w-full mix-blend-multiply"
               />
             </div>
           </div>
           <SiteCaption
             inset
             title="Christ Mission College"
-            description="Prospective students can explore degree programs, check admission requirements, and find out how to apply."
-            tags={["Higher education", "Next.js", "Tailwind CSS"]}
+            description="I set up Sanity so college staff can update a profile photo or replace the course catalog without waiting on a developer. It’s a lightweight alternative for teams who want to leave WordPress but keep editing their own content."
+            tags={["Sanity CMS", "WordPress alternative", "Next.js"]}
             href="https://cmctx.edu"
           />
         </article>
@@ -129,10 +127,10 @@ export default function Projects() {
           const spread = spreads[project.layout];
           return (
             <article data-website key={project.href} className="py-10 md:py-16">
-              <h2 className={`print-title relative z-10 mb-[-.29em]! text-[min(10vw,7.3rem)]! ${spread.heading}`}>
+              <h2 className={`print-title mb-[.14em]! text-[min(10vw,7.3rem)]! ${spread.heading}`}>
                 {project.title}
               </h2>
-              <div data-thumbnail="paper" className={`relative aspect-[2.1] overflow-hidden ${spread.frame}`}>
+              <div data-thumbnail="paper" className={`relative overflow-hidden ${spread.frame}`}>
                 <Image
                   data-reveal="left"
                   data-entrance="scroll"
@@ -141,7 +139,7 @@ export default function Projects() {
                   width={1344}
                   height={790}
                   sizes={spread.sizes}
-                  className={`max-w-none mix-blend-multiply ${spread.crop}`}
+                  className="w-full mix-blend-multiply"
                 />
               </div>
               <SiteCaption {...project} />
@@ -158,7 +156,7 @@ export default function Projects() {
                 <div>
                   <h3 className="print-heading text-[clamp(1.85rem,3vw,2.75rem)]! leading-tight!">{title}</h3>
                   <p className="mt-2 max-w-[60ch] text-pretty">{description}</p>
-                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm italic text-(--print-sand)" aria-label={`${title} technologies`}>
+                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm italic text-(--print-sand)" aria-label={`${title} project tags`}>
                     {tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
                 </div>
