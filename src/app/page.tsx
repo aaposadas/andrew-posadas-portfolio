@@ -143,10 +143,11 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-reveal
+                data-website
                 className="print-project"
                 aria-label={`Visit site: ${project.title} (opens in a new tab)`}
               >
-                <div className="print-laptop">
+                <div className="print-laptop" data-thumbnail>
                   <Image
                     src={project.image}
                     alt=""

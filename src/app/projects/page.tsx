@@ -98,12 +98,12 @@ export default function Projects() {
       <h1 className="sr-only">Selected projects</h1>
       <a href="#applications" className="sr-only focus:not-sr-only">Skip to applications</a>
       <div className="mx-auto max-w-[1600px] pb-12">
-        <article className="pt-10 pb-8 md:pt-16" aria-labelledby="college-title">
+        <article data-website className="pt-10 pb-8 md:pt-16" aria-labelledby="college-title">
           <h2 id="college-title" className="print-title relative z-10 ml-[5.5%] mb-[-.32em]! text-[min(9vw,7.3rem)]!">
             Christ Mission College
           </h2>
           <div className="flex justify-end">
-            <div className="aspect-[2.1] w-[85%] overflow-hidden bg-[#e8e4dd]">
+            <div data-thumbnail className="aspect-[2.1] w-[85%] overflow-hidden">
               <Image
                 data-reveal="right"
                 src="/portfolio/cmctx-home.webp"
@@ -112,7 +112,7 @@ export default function Projects() {
                 height={804}
                 sizes="(min-width: 1600px) 1360px, 85vw"
                 preload
-                className="-mt-[8.2%] w-full mix-blend-multiply grayscale"
+                className="-mt-[8.2%] w-full mix-blend-multiply"
               />
             </div>
           </div>
@@ -127,11 +127,11 @@ export default function Projects() {
         {websites.map((project) => {
           const spread = spreads[project.layout];
           return (
-            <article key={project.href} className="py-10 md:py-16">
+            <article data-website key={project.href} className="py-10 md:py-16">
               <h2 className={`print-title relative z-10 mb-[-.29em]! text-[min(10vw,7.3rem)]! ${spread.heading}`}>
                 {project.title}
               </h2>
-              <div className={`relative aspect-[2.1] overflow-hidden bg-[#e8e4dd] ${spread.frame}`}>
+              <div data-thumbnail className={`relative aspect-[2.1] overflow-hidden ${spread.frame}`}>
                 <Image
                   data-reveal="left"
                   src={project.image}
@@ -139,7 +139,7 @@ export default function Projects() {
                   width={1344}
                   height={790}
                   sizes={spread.sizes}
-                  className={`max-w-none mix-blend-multiply grayscale ${spread.crop}`}
+                  className={`max-w-none mix-blend-multiply ${spread.crop}`}
                 />
               </div>
               <SiteCaption {...project} />

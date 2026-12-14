@@ -218,6 +218,29 @@
   align-items:start;
   padding-inline:6%;
 }
+/* Keep the paper tint on monochrome prints, not on the color screenshot. */
+[data-thumbnail] img { filter:grayscale(var(--desaturate, 1)); }
+article [data-thumbnail] { background-color:var(--thumbnail-paper, #e8e4dd); }
+[data-website]:is(:focus-visible, :has(:focus-visible)) [data-thumbnail] {
+  --desaturate:0;
+  --thumbnail-paper:white;
+}
+@media (hover: hover) {
+  [data-website]:hover [data-thumbnail] {
+    --desaturate:0;
+    --thumbnail-paper:white;
+  }
+}
+@media (hover: none) {
+  main:not(:has([data-website]:focus-visible, [data-website] :focus-visible)) [data-in-color] {
+    --desaturate:0;
+    --thumbnail-paper:white;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-thumbnail] img { transition:filter 550ms ease; }
+  article [data-thumbnail] { transition:background-color 550ms ease; }
+}
 .print-laptop {
   position:relative;
   width:114%;
@@ -257,11 +280,12 @@
   .print-approach-columns { grid-template-columns:1fr; }
   .print-approach-copy { border:0; padding:0; max-width:65ch; }
 }
-@media (max-width: 720px) {
-
+@media (max-width: 720px), (hover: none) {
   .print-projects { display:flex; flex-direction:column; gap:2rem; }
   .print-project { display:flex; flex-direction:column; padding-inline:0; }
   .print-laptop { width:100%; margin-inline:0; }
+}
+@media (max-width: 720px) {
   .print-approach h2 { max-width:18ch; }
 }
 
